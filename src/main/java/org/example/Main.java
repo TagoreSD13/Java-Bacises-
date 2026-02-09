@@ -2,83 +2,83 @@ package org.example;
 
 public class Main {
 
-    // Method to calculate total marks
-    public static int calculateTotal(int[] marks) {
-        int total = 0;
-        for (int i = 0; i < marks.length; i++) {
-            total = total + marks[i];
-        }
-        return total;
-    }
-
-    // Method to decide grade using switch
-    public static void printGrade(char grade) {
-        switch (grade) {
-            case 'A':
-                System.out.println("Grade: A (Excellent)");
-                break;
-            case 'B':
-                System.out.println("Grade: B (Good)");
-                break;
-            case 'C':
-                System.out.println("Grade: C (Average)");
-                break;
-            default:
-                System.out.println("Grade: Fail");
-        }
-    }
-
     public static void main(String[] args) {
 
-        // 1⃣ Variables & Data Types
-        String studentName = "Tony";
+        // 1️⃣ Variables & Data Types
+        String customerName = "Tony";
         int age = 22;
-        boolean isPresent = true;
+        boolean isAccountActive = true;
 
-        // 2️ Array (marks of 4 subjects)
-        int[] marks = {70, 65, 80, 75};
+        // 2️⃣ Array (monthly deposits)
+        int[] deposits = {5000, 3000, 7000, 4000};
 
-        // 3️ Method call
-        int total = calculateTotal(marks);
-        double average = (double) total / marks.length; // important cast
+        // 3️⃣ Method call
+        int totalBalance = calculateTotal(deposits);
+        double averageDeposit = (double) totalBalance / deposits.length;
 
-        // 4️ if / else (Pass or Fail)
-        String result;
-        char grade;
+        // 4️⃣ if / else
+        String accountStatus;
+        char accountType;
 
-        if (average >= 60) {
-            result = "Pass";
+        if (totalBalance >= 10000) {
+            accountStatus = "Active";
         } else {
-            result = "Fail";
+            accountStatus = "Low Balance";
         }
 
-        // 5️ Operators + conditions
-        if (average >= 75) {
-            grade = 'A';
-        } else if (average >= 60) {
-            grade = 'B';
-        } else if (average >= 50) {
-            grade = 'C';
+        // 5️⃣ Conditions
+        if (averageDeposit >= 6000) {
+            accountType = 'P';
+        } else if (averageDeposit >= 4000) {
+            accountType = 'G';
+        } else if (averageDeposit >= 2000) {
+            accountType = 'S';
         } else {
-            grade = 'F';
+            accountType = 'B';
         }
 
-        // 6️ Output using String methods
-        System.out.println("Student Name: " + studentName.toUpperCase());
+        // 6️⃣ Output
+        System.out.println("Customer Name: " + customerName.toUpperCase());
         System.out.println("Age: " + age);
-        System.out.println("Present: " + isPresent);
+        System.out.println("Account Active: " + isAccountActive);
 
-        // 7️ Loop to print marks
-        System.out.println("Marks:");
-        for (int i = 0; i < marks.length; i++) {
-            System.out.println("Subject " + (i + 1) + ": " + marks[i]);
+        // 7️⃣ Loop
+        System.out.println("Monthly Deposits:");
+        for (int i = 0; i < deposits.length; i++) {
+            System.out.println("Month " + (i + 1) + ": ₹" + deposits[i]);
         }
 
-        System.out.println("Total Marks: " + total);
-        System.out.println("Average: " + average);
-        System.out.println("Result: " + result);
+        System.out.println("Total Balance: ₹" + totalBalance);
+        System.out.println("Average Monthly Deposit: ₹" + averageDeposit);
+        System.out.println("Account Status: " + accountStatus);
 
-        // 8️ switch usage
-        printGrade(grade);
+        // 8️⃣ switch
+        printAccountType(accountType);
+    }
+
+    // ✅ Method MUST be outside main()
+    public static int calculateTotal(int[] amounts) {
+        int sum = 0;
+        for (int amount : amounts) {
+            sum += amount;
+        }
+        return sum;
+    }
+
+    // ✅ switch method
+    public static void printAccountType(char type) {
+        switch (type) {
+            case 'P':
+                System.out.println("Account Type: PREMIUM");
+                break;
+            case 'G':
+                System.out.println("Account Type: GOLD");
+                break;
+            case 'S':
+                System.out.println("Account Type: SILVER");
+                break;
+            default:
+                System.out.println("Account Type: BASIC");
+        }
     }
 }
